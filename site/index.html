@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapper RTC · LC 116/2003 × IBS/CBS</title>
+  <link rel="stylesheet" href="/site/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo container">
+    <h1>Mapper RTC</h1>
+    <p>Consulta das correlações entre a LC 116/2003 e os códigos do IBS e da CBS (NBS, cIndOp e cClassTrib), com base no Anexo VIII da NFS-e.</p>
+  </header>
+
+  <main id="conteudo" class="container">
+    <section aria-labelledby="sobre">
+      <h2 id="sobre" class="faixa">Sobre o projeto</h2>
+      <p>A Reforma Tributária do Consumo substitui o ISS pelo IBS e pela CBS. Para emitir a NFS-e no novo modelo, cada serviço da lista da LC 116/2003 precisa ser relacionado a um código NBS, a um indicador de operação (<strong>cIndOp</strong>) e a uma ou mais classificações tributárias (<strong>cClassTrib</strong>).</p>
+      <p>O Mapper RTC lê o <strong>Anexo VIII</strong> publicado pelo Ambiente Nacional da NFS-e e transforma a planilha em uma API simples de consultar. Um subitem pode ter várias NBS, e uma mesma NBS pode aparecer em vários subitens; por isso a API permite consultar nos dois sentidos.</p>
+    </section>
+
+    <section aria-labelledby="versoes">
+      <h2 id="versoes" class="faixa">Versões do Anexo VIII disponíveis</h2>
+      <ul id="lista-versoes" aria-live="polite">
+        <li>Carregando…</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="endpoints">
+      <h2 id="endpoints" class="faixa">Endpoints</h2>
+      <p>Todos os endpoints usam o método <code>GET</code> e respondem em JSON.</p>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th scope="col">Endpoint</th><th scope="col">O que retorna</th><th scope="col">Formatos aceitos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/versions</code></td><td>Versões do Anexo VIII carregadas e quantos subitens cada uma tem.</td><td></td></tr>
+            <tr><td><code>/{version}/lc116</code></td><td>Lista dos subitens. O parâmetro <code>search</code> filtra pela descrição, sem diferenciar acentos.</td><td><code>search</code> com 3 letras ou mais</td></tr>
+            <tr><td><code>/{version}/lc116/{code}</code></td><td>NBS, operações (cIndOp, local de incidência) e cClassTrib de um subitem.</td><td><code>01.01</code>, <code>1.01</code>, <code>0101</code>, <code>99.01.01</code></td></tr>
+            <tr><td><code>/{version}/nbs/{code}</code></td><td>Consulta inversa: em quais subitens uma NBS aparece.</td><td><code>1.0105.70.00</code> ou <code>101057000</code></td></tr>
+            <tr><td><code>/{version}/cclasstrib/{code}</code></td><td>Onde uma classificação tributária é usada (subitem, NBS e cIndOp).</td><td><code>000001</code> ou <code>1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="testar">
+      <h2 id="testar" class="faixa">Testar os endpoints</h2>
+
+      <div class="teste">
+        <h3><code>/versions</code></h3>
+        <form data-endpoint="/versions">
+          <button type="submit">Testar</button>
+        </form>
+        <div class="resultado" aria-live="polite"></div>
+      </div>
+
+      <div class="teste">
+        <h3><code>/{version}/lc116</code></h3>
+        <form data-endpoint="/{version}/lc116">
+          <label>Versão <select name="version" class="seletor-versao" required></select></label>
+          <label>Busca (opcional) <input name="search" placeholder="ex.: obras"></label>
+          <button type="submit">Testar</button>
+        </form>
+        <div class="resultado" aria-live="polite"></div>
+      </div>
+
+      <div class="teste">
+        <h3><code>/{version}/lc116/{code}</code></h3>
+        <form data-endpoint="/{version}/lc116/{code}">
+          <label>Versão <select name="version" class="seletor-versao" required></select></label>
+          <label>Subitem <input name="code" value="07.02" required></label>
+          <button type="submit">Testar</button>
+        </form>
+        <div class="resultado" aria-live="polite"></div>
+      </div>
+
+      <div class="teste">
+        <h3><code>/{version}/nbs/{code}</code></h3>
+        <form data-endpoint="/{version}/nbs/{code}">
+          <label>Versão <select name="version" class="seletor-versao" required></select></label>
+          <label>NBS <input name="code" value="1.0105.70.00" required></label>
+          <button type="submit">Testar</button>
+        </form>
+        <div class="resultado" aria-live="polite"></div>
+      </div>
+
+      <div class="teste">
+        <h3><code>/{version}/cclasstrib/{code}</code></h3>
+        <form data-endpoint="/{version}/cclasstrib/{code}">
+          <label>Versão <select name="version" class="seletor-versao" required></select></label>
+          <label>cClassTrib <input name="code" value="200039" required></label>
+          <button type="submit">Testar</button>
+        </form>
+        <div class="resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="erros">
+      <h2 id="erros" class="faixa">Erros</h2>
+      <p>Todo erro volta no mesmo formato, com o status HTTP, um código fixo para o seu sistema tratar e uma mensagem explicando o que fazer:</p>
+      <pre>{
+  "detail": {
+    "status": 404,
+    "code": "VERSION_NOT_FOUND",
+    "message": "A versão 'v9-99-99' não existe. Use uma das versões disponíveis.",
+    "path": "/v9-99-99/lc116/01.01",
+    "available_versions": ["v1-00-00", "v1-01-00", "v1-02-00"]
+  }
+}</pre>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th scope="col">Status</th><th scope="col">Código</th><th scope="col">Quando acontece</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>400</td><td><code>INVALID_LC116_CODE</code><br><code>INVALID_NBS_CODE</code><br><code>INVALID_CCLASSTRIB_CODE</code></td><td>O código não está no formato esperado. A resposta traz um exemplo válido.</td></tr>
+            <tr><td>400</td><td><code>SEARCH_TOO_SHORT</code></td><td>A busca tem menos de 3 letras.</td></tr>
+            <tr><td>404</td><td><code>VERSION_NOT_FOUND</code></td><td>A versão não existe. A resposta lista as versões disponíveis.</td></tr>
+            <tr><td>404</td><td><code>LC116_NOT_FOUND</code><br><code>NBS_NOT_FOUND</code><br><code>CCLASSTRIB_NOT_FOUND</code></td><td>O código está no formato certo, mas não aparece no Anexo VIII daquela versão.</td></tr>
+            <tr><td>404</td><td><code>ROUTE_NOT_FOUND</code></td><td>O endereço não existe.</td></tr>
+            <tr><td>405</td><td><code>METHOD_NOT_ALLOWED</code></td><td>Foi usado um método diferente de GET.</td></tr>
+            <tr><td>500</td><td><code>INTERNAL_SERVER_ERROR</code></td><td>Erro inesperado no servidor.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="uso">
+      <h2 id="uso" class="faixa">Uso responsável</h2>
+      <p>O Mapper RTC é para consultas pontuais, feitas por pessoas ou por sistemas que buscam um código de cada vez.</p>
+      <ul>
+        <li><strong>Não</strong> serve para crawling, varreduras em massa ou loops de requisições.</li>
+        <li><strong>Não</strong> há contrato de nível de serviço (SLA) nem garantia de uptime contínuo. A API pode ficar fora do ar ou mudar sem aviso.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>O Mapper RTC é um projeto independente, de caráter informativo e sem vínculo com órgãos públicos. As informações podem conter inconsistências ou não refletir imediatamente mudanças na legislação. Confira sempre a documentação oficial da NFS-e.</p>
+    </div>
+  </footer>
+
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>new window.VLibras.Widget("https://vlibras.gov.br/app");</script>
+  <script src="/site/script.js"></script>
+</body>
+</html>
