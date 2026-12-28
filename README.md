@@ -1,7 +1,7 @@
 <div align="center">
 
+  <img src="./icon.png" alt="Ícone do projeto" width="80" />
   # Mapper RTC 🧭
-  *Toda reforma precisa de um mapa.*
 
   <p>
     <img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat" alt="Python" />
