@@ -1,6 +1,7 @@
 <div align="center">
 
-  <img src="./icon.png" alt="Ícone do projeto" width="80" />
+  <img src="./icon.png" alt="Ícone do projeto" width="140" />
+  
   # Mapper RTC 🧭
 
   <p>
