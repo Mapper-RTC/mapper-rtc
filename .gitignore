@@ -1,6 +1,8 @@
 .*
 !.gitignore
 
+scripts/deploy.sh
+
 tests/
 
 __init__.py
