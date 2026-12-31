@@ -32,7 +32,7 @@ def normalize_nbs_code(code):
 def normalize_six_digit_code(code):
     code = code.strip()
 
-    if not code.isdigit() or len(code) > 6 or int(code) == 0:
+    if not re.fullmatch(r"\d{1,6}", code) or int(code) == 0:
         return None
 
     return code.zfill(6)
