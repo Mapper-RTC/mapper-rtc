@@ -191,6 +191,50 @@ pre {
   margin-top: 48px;
 }
 
+.nao-oficial {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: rgba(7, 29, 65, 0.65);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 20px 0;
+}
+
+.nao-oficial .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nao-oficial p {
+  margin: 0;
+}
+
+.nao-oficial a {
+  color: #ffffff;
+}
+
+.nao-oficial button {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: #071d41;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.nao-oficial button:hover {
+  background: var(--azul);
+}
+
 .aviso {
   background: #fff5c2;
   border-left: 6px solid #ffcd07;
@@ -201,12 +245,6 @@ pre {
 
 .aviso p {
   margin: 0;
-}
-
-.aviso .aviso-titulo {
-  color: var(--azul-escuro);
-  font-weight: 700;
-  margin-bottom: 8px;
 }
 
 .tabela-versoes {
@@ -222,11 +260,6 @@ pre {
 
 .tabela-versoes th {
   color: var(--azul-escuro);
-}
-
-.tabela-versoes thead th {
-  background: #dbe5f5;
-  padding: 8px 16px;
 }
 
 .coluna-versao {
