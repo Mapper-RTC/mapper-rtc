@@ -64,4 +64,8 @@ for (const formulario of document.querySelectorAll("form[data-endpoint]")) {
   formulario.addEventListener("submit", testarEndpoint);
 }
 
+document.getElementById("fechar-aviso").addEventListener("click", () => {
+  document.getElementById("nao-oficial").hidden = true;
+});
+
 carregarVersoes();
