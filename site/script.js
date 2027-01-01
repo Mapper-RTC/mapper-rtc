@@ -1,25 +1,20 @@
 async function carregarVersoes() {
-  const lista = document.getElementById("lista-versoes");
+  const seletores = document.querySelectorAll(".seletor-versao");
 
   try {
     const resposta = await fetch("/versions");
     const versoes = await resposta.json();
 
-    lista.innerHTML = "";
-    for (const versao of versoes) {
-      const item = document.createElement("li");
-      item.textContent = versao.version;
-      lista.appendChild(item);
-    }
-
     const maisRecente = versoes[versoes.length - 1].version;
-    for (const seletor of document.querySelectorAll(".seletor-versao")) {
+    for (const seletor of seletores) {
       for (const versao of versoes) {
         seletor.add(new Option(versao.version, versao.version, false, versao.version === maisRecente));
       }
     }
   } catch (erro) {
-    lista.innerHTML = "<li>Não foi possível carregar as versões.</li>";
+    for (const seletor of seletores) {
+      seletor.replaceChildren(new Option("Não foi possível carregar", ""));
+    }
   }
 }
 
