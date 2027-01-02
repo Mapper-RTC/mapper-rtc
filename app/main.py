@@ -20,7 +20,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Mapper RTC",
-    version="v1.0.0",
+    version="v1.0.1",
     lifespan=lifespan,
     docs_url=None,
     redoc_url=None,
