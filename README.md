@@ -127,7 +127,7 @@ mapper-rtc/
 **1. Clone o repositório**
 
 ```bash
-git clone https://github.com/arhspe/mapper-rtc.git
+git clone https://github.com/Mapper-RTC/mapper-rtc.git
 ```
 
 ```bash
